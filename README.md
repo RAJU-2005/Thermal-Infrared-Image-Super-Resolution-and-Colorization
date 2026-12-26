@@ -13,9 +13,7 @@ Based on Problem Statement 10 of the ISRO Bharatiya Antariksh Hackathon 2026.
  
 ## Pipeline
  
-<p align="center">
-  <img src="assets/system_architecture.png" alt="Dual-stage system architecture" width="683">
-</p>
+![Dual-stage system architecture](assets/Dual-stage_system_architecture.png)
  
 | | Stage A | Stage B |
 |---|---|---|
