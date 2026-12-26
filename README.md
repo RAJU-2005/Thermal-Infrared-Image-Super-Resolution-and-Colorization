@@ -66,8 +66,6 @@ Held-out test scene (047031).
 | Grayscale thermal | 6.56% |
 | Colorized RGB | 30.38% |
 
-![Pipeline results on a test patch](assets/pipeline_results.png)
-
 ## Known issues
 
 - **Super-resolution does not beat bicubic interpolation** on PSNR or SSIM. The sample output is also much darker than the ground truth, which suggests a normalization or scaling error.
