@@ -5,51 +5,31 @@ A two-stage deep learning pipeline that upscales 200 m Landsat-9 thermal images 
 Interdisciplinary Project (DATA802), B.Tech (Hons.) CSE (Data Science), Vidyashilp University, 2026.
 Based on Problem Statement 10 of the ISRO Bharatiya Antariksh Hackathon 2026.
 
-**Author:** Raju (2023UG000147)  
-**Guide:** Saroj Snehal Shivagunde, Assistant Professor
-
 > **Project status: research prototype.** The pipeline runs end to end, but output quality is not yet usable. See [Results](#results) and [Known issues](#known-issues).
 
 ## Project workflow
-
-```mermaid
-flowchart LR
-  A["1. Data ingestion<br/>Landsat-9 bands 10, 4, 3, 2<br/>200 m and 100 m grids"] --> B["2. Dataset and split<br/>5 scenes, 180 patches<br/>split by scene"]
-  B --> C["3. Training<br/>LISN-SR, then cGAN<br/>50 epochs each"]
-  C --> D["4. Evaluation<br/>PSNR, SSIM, LPIPS,<br/>color rules, mIoU"]
-  D --> E["5. Deployment<br/>tiled inference, GeoTIFF,<br/>Flask dashboard"]
-```
-
+ 
+![Five-phase project workflow](assets/project_workflow.png)
+ 
 ## Pipeline
-
-```mermaid
-flowchart TD
-  I["200 m thermal, Band 10"] --> S1
-  subgraph A["Stage A: LISN-SR"]
-    S1["Feature extraction, 48 channels"] --> S2["6 information split blocks"] --> S3["PixelShuffle 2x"]
-  end
-  S3 --> T["100 m thermal GeoTIFF"]
-  T --> G
-  subgraph B["Stage B: cGAN"]
-    G["Attention U-Net generator with SE blocks"] --> R["100 m RGB GeoTIFF"]
-    G --> H["3-class land-cover head"]
-    R -. training only .-> P["70x70 PatchGAN discriminator"]
-  end
-```
-
+ 
+<p align="center">
+  <img src="assets/system_architecture.png" alt="Dual-stage system architecture" width="683">
+</p>
+ 
 | | Stage A | Stage B |
 |---|---|---|
 | Model | Lightweight Information Split Network, 48 channels, 6 blocks | U-Net with Squeeze-and-Excitation blocks, 70x70 PatchGAN, 3-class auxiliary head |
 | Parameters | 164,881 | 7,790,022 (generator), 2,770,049 (discriminator) |
 | Loss | L1 + Sobel edge + SSIM | L1, LSGAN, LPIPS, semantic with color rules, edge consistency |
 | Training | 50 epochs, AdamW, cosine annealing | 50 epochs, Adam |
-
+ 
 Full scenes are processed in 256x256 tiles with 32 px overlap and Hann-window blending. The colorized GeoTIFF band order is Blue, Green, Red.
-
+ 
 ## Web dashboard
-
+ 
 ![Flask web dashboard](assets/gui_dashboard.png)
-
+ 
 Dashboard view of scene 031038, which is part of the training set, so it does not show performance on unseen data.
 
 ## Dataset
