@@ -13,8 +13,8 @@ Based on Problem Statement 10 of the ISRO Bharatiya Antariksh Hackathon 2026.
  
 ## Pipeline
  
-![Dual-stage system architecture](assets/Dual-stage system architecture.png)
- 
+![Dual-stage system architecture](assets/Dual-stage%20system%20architecture.png)
+
 | | Stage A | Stage B |
 |---|---|---|
 | Model | Lightweight Information Split Network, 48 channels, 6 blocks | U-Net with Squeeze-and-Excitation blocks, 70x70 PatchGAN, 3-class auxiliary head |
